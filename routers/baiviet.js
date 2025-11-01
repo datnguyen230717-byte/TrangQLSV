@@ -44,7 +44,7 @@ router.get('/them', ensureAuthenticated,(req, res) => {
 });
 
 // POST thêm bài viết
-const upload = multer({ dest: 'public/uploads/' }); // hoặc cấu hình nâng cao
+const upload = multer({ dest: 'public/uploads/' }); 
 
 router.post('/them', upload.single('hinhAnh'), async (req, res) => {
   try {

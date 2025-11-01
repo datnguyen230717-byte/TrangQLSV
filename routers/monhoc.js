@@ -70,7 +70,6 @@ router.get('/sua/:id', async (req, res) => {
     const monHoc = await MonHoc.findById(req.params.id).populate('khoa');
     const khoas = await Khoa.find();
 
-    // Mảng học kỳ để chọn (I đến VIII)
     const hockys = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
     res.render('monhoc_sua', {

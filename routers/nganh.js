@@ -18,12 +18,12 @@ router.get('/them', async (req, res) => {
 // Xử lý thêm ngành
 router.post('/them', async (req, res) => {
   try {
-    console.log(req.body); // Debug
+    console.log(req.body); 
     await Nganh.create(req.body);
     req.session.success = 'Thêm ngành thành công';
     res.redirect('/nganh');
   } catch (error) {
-    console.error(error); // In ra lỗi để kiểm tra
+    console.error(error); 
     req.session.error = 'Lỗi khi thêm ngành';
     res.redirect('/nganh/them');
   }

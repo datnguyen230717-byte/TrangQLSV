@@ -83,7 +83,6 @@ router.post('/sua/:id', ensureAuthenticated, ensureAdmin, async (req, res) => {
       KichHoat: KichHoat ? 1 : 0
     };
 
-    // Nếu nhập mật khẩu mới, kiểm tra mật khẩu cũ trước khi cho đổi
     if (MatKhau && MatKhau.trim() !== '') {
       if (!MatKhauCu || !(await bcrypt.compare(MatKhauCu, account.MatKhau))) {
         req.session.error = 'Mật khẩu hiện tại không đúng. Không thể đổi mật khẩu.';

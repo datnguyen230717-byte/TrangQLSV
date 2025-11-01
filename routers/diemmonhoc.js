@@ -50,19 +50,15 @@ router.get('/them', async (req, res) => {
     const { sinhvienId, hocKyId } = req.query;
     if (!sinhvienId || !hocKyId) return res.redirect('/sinhvien');
 
-    // Lấy sinh viên và populate khoa
     const sinhvien = await SinhVien.findById(sinhvienId).populate('khoa');
     if (!sinhvien) return res.redirect('/sinhvien');
 
-    // Lấy học kỳ
     const hocKy = await HocKy.findById(hocKyId);
     if (!hocKy) return res.redirect(`/diemmonhoc?sinhvienId=${sinhvienId}`);
 
-    // Lấy khoaId của sinh viên để lọc môn học
     const khoaId = sinhvien.khoa ? sinhvien.khoa._id : null;
     if (!khoaId) return res.redirect(`/diemmonhoc?sinhvienId=${sinhvienId}`);
 
-    // Lọc môn học theo khoa của sinh viên
     const monHocs = await MonHoc.find({ khoa: khoaId });
 
     res.render('diemmonhoc_them', {
@@ -113,7 +109,6 @@ router.get('/timmonhoc', async (req, res) => {
 });
 
 // Form sửa điểm môn học
-// Lấy dữ liệu điểm môn học để sửa (GET)
 router.get('/sua/:id', async (req, res) => {
   try {
     const diem = await DiemMonHoc.findById(req.params.id)
@@ -123,10 +118,6 @@ router.get('/sua/:id', async (req, res) => {
 
     if (!diem) return res.status(404).send('Không tìm thấy điểm môn học');
 
-    // Nếu bạn muốn trả về JSON (API thuần) thì:
-    // res.json(diem);
-
-    // Hoặc trả về render form EJS (tuỳ bạn)
     res.render('diemmonhoc_sua', {
       diem,
       title: 'Sửa điểm môn học'
@@ -143,8 +134,8 @@ router.post('/sua/:id', async (req, res) => {
     const diem = await DiemMonHoc.findById(req.params.id);
     if (!diem) return res.redirect('/diemmonhoc');
 
-    diem.diemQuaTrinh = Number(req.body.diemQuaTrinh);  // chuyển sang number
-    diem.diemThi = Number(req.body.diemThi);            // chuyển sang number
+    diem.diemQuaTrinh = Number(req.body.diemQuaTrinh); 
+    diem.diemThi = Number(req.body.diemThi);  
     await diem.save();
 
     res.redirect(`/diemmonhoc?sinhvienId=${diem.sinhvien}&hocKyId=${diem.hocKy}`);

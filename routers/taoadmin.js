@@ -1,6 +1,6 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
-const TaiKhoan = require('../models/taikhoan'); // Cập nhật đường dẫn nếu khác
+const TaiKhoan = require('../models/taikhoan');
 
 const router = express.Router();
 

@@ -8,6 +8,7 @@ const Nganh = require('../models/nganh');
 const TaiKhoan = require('../models/taikhoan');
 const bcrypt = require('bcrypt');
 const { ensureAuthenticated } = require('../middlewares/auth');
+
 // Danh sách sinh viên
 router.use(ensureAuthenticated);
 router.get('/', async (req, res) => {
@@ -184,7 +185,7 @@ router.get('/trangcanhan', async (req, res) => {
   }
 
   try {
-    const mssv = req.session.user.tenDangNhap; // tên đăng nhập chính là MaSV
+    const mssv = req.session.user.tenDangNhap;
     const sinhvien = await SinhVien.findOne({ MaSV: mssv }).populate('MaLop');
 
     if (!sinhvien) {
