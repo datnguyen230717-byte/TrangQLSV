@@ -6,6 +6,8 @@ const Khoa = require('../models/khoa');
 const KhoaHoc = require('../models/khoahoc');
 const Nganh = require('../models/nganh');
 const TaiKhoan = require('../models/taikhoan');
+const HocKy = require('../models/hocky');
+const DiemMonHoc = require('../models/diemmonhoc');
 const bcrypt = require('bcrypt');
 const { ensureAuthenticated } = require('../middlewares/auth');
 
@@ -102,10 +104,10 @@ router.post('/them', async (req, res) => {
       HoVaTen: hoTen,
       TenDangNhap: maSV,
       MatKhau: hashedPassword,
-      QuyenHan: 'user', 
+      QuyenHan: 'user',
       KichHoat: 1,
       Email: email || '',
-      HinhAnh: '', 
+      HinhAnh: '',
     });
 
     await newAccount.save();
@@ -123,7 +125,7 @@ router.get('/sua/:id', async (req, res) => {
   try {
     const sinhvien = await SinhVien.findById(req.params.id)
       .populate('lop')
-      .populate('khoaHoc') 
+      .populate('khoaHoc')
       .exec();
 
     const lops = await Lop.find();
@@ -161,7 +163,7 @@ router.post('/sua/:id', async (req, res) => {
       diaChi,
       lop,
       khoa,
-      nganh, 
+      nganh,
       khoaHoc,
       email,
       sdt
@@ -186,7 +188,7 @@ router.get('/trangcanhan', async (req, res) => {
 
   try {
     const mssv = req.session.user.tenDangNhap;
-    const sinhvien = await SinhVien.findOne({ MaSV: mssv }).populate('MaLop');
+    const sinhvien = await SinhVien.findOne({ maSV: mssv }).populate('lop');
 
     if (!sinhvien) {
       req.session.error = 'Không tìm thấy sinh viên';
@@ -204,19 +206,79 @@ router.get('/trangcanhan', async (req, res) => {
   }
 });
 
+// Sinh viên xem điểm của chính mình
+router.get('/xemdiem', async (req, res) => {
+  if (!req.session.user || req.session.user.quyenHan !== 'user') {
+    req.session.error = 'Bạn không có quyền truy cập';
+    return res.redirect('/');
+  }
+
+  try {
+    const mssv = req.session.user.tenDangNhap;
+    const sinhvien = await SinhVien.findOne({ maSV: mssv }).populate('khoaHoc');
+
+    if (!sinhvien) {
+      req.session.error = 'Không tìm thấy sinh viên';
+      return res.redirect('/');
+    }
+
+    const hocKys = await HocKy.find({ khoaHoc: sinhvien.khoaHoc._id }).sort({ thuTu: 1 });
+
+    const allDiem = await DiemMonHoc.find({ sinhvien: sinhvien._id })
+      .populate('hocKy')
+      .populate('monHoc');
+
+    const diemTheoHocKy = {};
+    hocKys.forEach(hk => {
+      diemTheoHocKy[hk._id] = {
+        hocKy: hk,
+        diem: allDiem.filter(d => d.hocKy && d.hocKy._id.toString() === hk._id.toString())
+      };
+    });
+
+    res.render('sinhvien_xemdiem', {
+      title: 'Xem điểm của tôi',
+      sinhvien,
+      diemTheoHocKy
+    });
+  } catch (err) {
+    console.error('Lỗi xem điểm sinh viên:', err);
+    req.session.error = 'Có lỗi xảy ra';
+    res.redirect('/');
+  }
+});
+
 // Chi tiết sinh viên
 router.get('/chitiet/:id', async (req, res) => {
   try {
-    const sinhvien = await SinhVien.findById(req.params.id)
-      .populate({
-        path: 'lop',
-        populate: [
-          { path: 'khoa' },
-          { path: 'khoaHoc' }
-        ]
-      })
-      .populate('nganh') 
-      .exec();
+    let sinhvien;
+
+    // Nếu là sinh viên đăng nhập
+    if (req.session.user && req.session.user.quyenHan === 'user') {
+      const mssv = req.session.user.tenDangNhap;
+
+      sinhvien = await SinhVien.findOne({ maSV: mssv })
+        .populate({
+          path: 'lop',
+          populate: [
+            { path: 'khoa' },
+            { path: 'khoaHoc' }
+          ]
+        })
+        .populate('nganh');
+
+    } else {
+      // Admin hoặc trường hợp khác → xem theo ID
+      sinhvien = await SinhVien.findById(req.params.id)
+        .populate({
+          path: 'lop',
+          populate: [
+            { path: 'khoa' },
+            { path: 'khoaHoc' }
+          ]
+        })
+        .populate('nganh');
+    }
 
     if (!sinhvien) {
       req.session.error = 'Không tìm thấy sinh viên';
@@ -227,6 +289,7 @@ router.get('/chitiet/:id', async (req, res) => {
       sinhvien,
       title: 'Chi tiết sinh viên'
     });
+
   } catch (error) {
     console.error('Lỗi khi lấy chi tiết sinh viên:', error.message);
     req.session.error = 'Có lỗi xảy ra';

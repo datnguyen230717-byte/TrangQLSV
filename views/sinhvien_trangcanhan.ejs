@@ -1,0 +1,54 @@
+<%- include('header') %>
+<div class="container mt-5">
+    <h2 class="mb-4">👤 Trang cá nhân</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Thông tin sinh viên</h5>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th style="width:200px">Mã sinh viên</th>
+                        <td><%= sinhvien.maSV %></td>
+                    </tr>
+                    <tr>
+                        <th>Họ và tên</th>
+                        <td><%= sinhvien.hoTen %></td>
+                    </tr>
+                    <tr>
+                        <th>Giới tính</th>
+                        <td><%= sinhvien.gioiTinh %></td>
+                    </tr>
+                    <tr>
+                        <th>Ngày sinh</th>
+                        <td><%= sinhvien.ngaySinh ? new Date(sinhvien.ngaySinh).toLocaleDateString('vi-VN') : '—' %></td>
+                    </tr>
+                    <tr>
+                        <th>Địa chỉ</th>
+                        <td><%= sinhvien.diaChi || '—' %></td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td><%= sinhvien.email || '—' %></td>
+                    </tr>
+                    <tr>
+                        <th>Số điện thoại</th>
+                        <td><%= sinhvien.sdt || '—' %></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-3">
+        <a href="/sinhvien/chitiet/<%= sinhvien._id %>" class="btn btn-info">
+            📋 Xem chi tiết đầy đủ
+        </a>
+        <a href="/sinhvien/xemdiem" class="btn btn-success">
+            📊 Xem điểm của tôi
+        </a>
+    </div>
+</div>
+<%- include('footer') %>

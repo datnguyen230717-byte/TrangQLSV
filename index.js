@@ -15,10 +15,9 @@ var monHocRouter = require('./routers/monhoc');
 var hocKyRouter = require('./routers/hocky');
 var khoaHocRouter = require('./routers/khoahoc');
 var nganhRouter = require('./routers/nganh');
-var drlRouter = require('./routers/diemrenluyen');
 var diemRouter = require('./routers/diemmonhoc');
 
-var uri = 'mongodb+srv://thangdat:0384331297@cluster0.so00w.mongodb.net/qlsv';
+var uri = 'mongodb://admin:123@ac-mdk6rbu-shard-00-00.pr49k3g.mongodb.net:27017,ac-mdk6rbu-shard-00-01.pr49k3g.mongodb.net:27017,ac-mdk6rbu-shard-00-02.pr49k3g.mongodb.net:27017/qlsv?ssl=true&replicaSet=atlas-4kum3q-shard-0&authSource=admin&retryWrites=true&w=majority';
 mongoose.connect(uri).catch(err => console.log(err));
 const taoAdminRoute = require('./routers/taoadmin');
 app.use('/', taoAdminRoute);
@@ -30,7 +29,7 @@ app.use('/', express.static(path.join(__dirname, 'public')));
 
 app.use(session({
 	name: 'qlsv_session',						// Tên session (tự chọn)
-	secret: 'Samina mina eh eh',		// Khóa bảo vệ (tự chọn)
+	secret: 'Con mèo ngu ngôk đáng iu',		// Khóa bảo vệ (tự chọn)
 	resave: false,
 	saveUninitialized: false,
 	cookie: {
@@ -41,15 +40,15 @@ app.use(session({
 app.use((req, res, next) => {
 	// Chuyển biến session thành biến cục bộ
 	res.locals.session = req.session;
-	
+
 	// Lấy thông báo (lỗi, thành công) của trang trước đó (nếu có)
 	var err = req.session.error;
 	var msg = req.session.success;
-	
+
 	// Xóa session sau khi đã truyền qua biến trung gian
 	delete req.session.error;
 	delete req.session.success;
-	
+
 	// Gán thông báo (lỗi, thành công) vào biến cục bộ
 	res.locals.message = '';
 	if (err) res.locals.message = '<span class="text-danger">' + err + '</span>';
@@ -69,7 +68,6 @@ app.use('/monhoc', monHocRouter);
 app.use('/hocky', hocKyRouter);
 app.use('/khoahoc', khoaHocRouter);
 app.use('/nganh', nganhRouter);
-app.use('/diemrenluyen', drlRouter);
 app.use('/diemmonhoc', diemRouter);
 app.use('/uploads', express.static('uploads'));
 app.listen(3000, () => {

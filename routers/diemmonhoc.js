@@ -134,8 +134,8 @@ router.post('/sua/:id', async (req, res) => {
     const diem = await DiemMonHoc.findById(req.params.id);
     if (!diem) return res.redirect('/diemmonhoc');
 
-    diem.diemQuaTrinh = Number(req.body.diemQuaTrinh); 
-    diem.diemThi = Number(req.body.diemThi);  
+    diem.diemQuaTrinh = Number(req.body.diemQuaTrinh);
+    diem.diemThi = Number(req.body.diemThi);
     await diem.save();
 
     res.redirect(`/diemmonhoc?sinhvienId=${diem.sinhvien}&hocKyId=${diem.hocKy}`);

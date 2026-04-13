@@ -2,11 +2,11 @@ const express = require('express');
 const router = express.Router();
 const Lop = require('../models/lop');
 const Khoa = require('../models/khoa');
-const Nganh = require('../models/nganh'); 
+const Nganh = require('../models/nganh');
 const KhoaHoc = require('../models/khoahoc');
-
+const { ensureAuthenticated, ensureAdmin } = require('../middlewares/auth');
 // Danh sách lớp 
-router.get('/', async (req, res) => {
+router.get('/', ensureAuthenticated, ensureAdmin, async (req, res) => {
   try {
     const keyword = req.query.q;
     let filter = {};
@@ -14,12 +14,12 @@ router.get('/', async (req, res) => {
     if (keyword) {
       filter.tenLop = { $regex: keyword, $options: 'i' };
     }
-  const lops = await Lop.find(filter)
-    .populate('khoa')
-    .populate('nganh')    
-    .populate('khoaHoc')
-    .exec();
-  res.render('lop', {
+    const lops = await Lop.find(filter)
+      .populate('khoa')
+      .populate('nganh')
+      .populate('khoaHoc')
+      .exec();
+    res.render('lop', {
       lops,
       title: 'Danh sách lớp',
       q: keyword
@@ -33,7 +33,7 @@ router.get('/', async (req, res) => {
 // Form thêm lớp
 router.get('/them', async (req, res) => {
   const khoas = await Khoa.find();
-  const nganhs = await Nganh.find();   
+  const nganhs = await Nganh.find();
   const khoahocs = await KhoaHoc.find();
   res.render('lop_them', { title: 'Thêm lớp', khoas, nganhs, khoahocs });
 });
@@ -41,7 +41,7 @@ router.get('/them', async (req, res) => {
 // Xử lý thêm lớp
 router.post('/them', async (req, res) => {
   try {
-    await Lop.create(req.body); 
+    await Lop.create(req.body);
     req.session.success = 'Thêm lớp thành công';
     res.redirect('/lop');
   } catch (error) {

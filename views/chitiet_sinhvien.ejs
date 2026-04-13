@@ -72,6 +72,7 @@
                     </td>
                 </tr>
 
+                <% if (user && user.quyenHan === 'admin') { %>
                 <tr>
                     <th>Thao tác</th>
                     <td>
@@ -84,9 +85,14 @@
                         </a>
                     </td>
                 </tr>
+                <% } %>
             </tbody>
         </table>
-        <a href="/sinhvien" class="btn btn-secondary mt-3">Quay lại danh sách</a>
+        <% if (user && user.quyenHan === 'admin') { %>
+            <a href="/sinhvien" class="btn btn-secondary mt-3">⬅ Quay lại danh sách</a>
+        <% } else { %>
+            <a href="/sinhvien/trangcanhan" class="btn btn-secondary mt-3">⬅ Quay lại trang cá nhân</a>
+        <% } %>
     </div>
 
     <%- include('footer') %>

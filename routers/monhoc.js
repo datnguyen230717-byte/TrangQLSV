@@ -10,7 +10,7 @@ router.get('/', async (req, res) => {
     let filter = {};
 
     if (keyword) {
-      filter.maMonHoc = { $regex: keyword, $options: 'i' }; 
+      filter.maMonHoc = { $regex: keyword, $options: 'i' };
     }
 
     const monHocs = await MonHoc.find(filter)
@@ -20,7 +20,7 @@ router.get('/', async (req, res) => {
     res.render('monhoc', {
       monHocs,
       title: 'Danh sách môn học',
-      q: keyword 
+      q: keyword
     });
   } catch (error) {
     console.error(error);
@@ -42,7 +42,7 @@ router.get('/them', async (req, res) => {
 
 // Xử lý thêm môn học
 router.post('/them', async (req, res) => {
-  const { maMonHoc, tenMonHoc, tyLeGiuaKy, tyLeCuoiKy, soTinChi,khoa, hocKy} = req.body;
+  const { maMonHoc, tenMonHoc, tyLeGiuaKy, tyLeCuoiKy, soTinChi, khoa, hocKy } = req.body;
 
   const tyLeGK = parseFloat(tyLeGiuaKy) / 100;
   const tyLeCK = parseFloat(tyLeCuoiKy) / 100;
@@ -52,7 +52,7 @@ router.post('/them', async (req, res) => {
     return res.redirect('/monhoc/them');
   }
 
-    await MonHoc.create({
+  await MonHoc.create({
     maMonHoc,
     tenMonHoc,
     tyLeGiuaKy: tyLeGK,
@@ -74,7 +74,7 @@ router.get('/sua/:id', async (req, res) => {
 
     res.render('monhoc_sua', {
       monHoc,
-      soTinChi:"",
+      soTinChi: "",
       khoas,
       hockys,
       title: 'Sửa môn học'

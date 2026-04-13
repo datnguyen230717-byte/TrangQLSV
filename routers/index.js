@@ -4,10 +4,10 @@ const BaiViet = require('../models/baiviet');
 
 router.get('/', async (req, res) => {
   try {
-    // Lấy 3 bài viết mới nhất
+    // Lấy 6 bài viết mới nhất
     const baiVietMoiNhat = await BaiViet.find()
       .sort({ ngayDang: -1 })
-      .limit(3);
+      .limit(6);
 
     res.render('index', {
       title: 'Trang chủ',

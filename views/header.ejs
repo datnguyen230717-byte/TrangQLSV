@@ -46,6 +46,14 @@
             transition: background-color 0.5s, color 0.5s;
         }
 
+        .navbar .nav-link {
+            font-size: 17px;
+            /* chữ to hơn */
+            padding: 10px 15px;
+            /* nút to ra */
+            font-weight: 500;
+        }
+
         body.spring .navbar,
         body.spring footer {
             background-color: #b2d8a7 !important;
@@ -99,13 +107,10 @@
         <div class="container-fluid d-flex justify-content-between align-items-center">
             <div class="d-flex align-items-center">
                 <a href="/">
-                    <img src="https://sao.agu.edu.vn/themes/frontend/images/logo.svg?v=48573" width="80" height="80"
+                    <img src="https://www.agu.edu.vn/assets/frontend/images/logo_vi.png" width="500" height="80"
                         alt="Logo">
                 </a>
-                <div class="ms-3">
-                    <div style="font-size: 20px; font-weight: 500;">TRƯỜNG ĐẠI HỌC AN GIANG</div>
-                    <div style="font-size: 22px; font-weight: 700;">WEBSITE QUẢN LÝ SINH VIÊN</div>
-                </div>
+
             </div>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -113,19 +118,51 @@
 
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item ms-2"><a class="nav-link" href="/"><strong>Trang chủ</strong></a></li>
-                    <li class="nav-item ms-2"><a class="nav-link" href="/baiviet"><strong>Bài viết</strong></a></li>
-                    <li class="nav-item ms-2"><a class="nav-link" href="/sinhvien"><strong>Sinh viên</strong></a></li>
+
+                    <% if (user && user.quyenHan === 'admin') { %>
+                        <%/* Menu dành cho Admin */%>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link" href="/baiviet"><strong>📰 Quản lý bài viết</strong></a>
+                        </li>
+                        <li class="nav-item dropdown ms-2">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <strong>👨‍🎓 Quản lý sinh viên</strong>
+                            </a>
+                            <ul class="dropdown-menu shadow">
+                                <li><a class="dropdown-item" href="/sinhvien">👨‍🎓 Danh sách sinh viên</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/khoa">🏫 Quản lý khoa</a></li>
+                                <li><a class="dropdown-item" href="/nganh">📚 Quản lý ngành học</a></li>
+                                <li><a class="dropdown-item" href="/lop">🏫 Quản lý lớp</a></li>
+                                <li><a class="dropdown-item" href="/monhoc">📖 Quản lý môn học</a></li>
+                                <li><a class="dropdown-item" href="/diemmonhoc">📊 Quản lý điểm môn học</a></li>
+                                <li><a class="dropdown-item" href="/hocky">🗓️ Quản lý học kỳ</a></li>
+                                <li><a class="dropdown-item" href="/khoahoc">🎓 Quản lý khóa học</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link" href="/taikhoan"><strong>👥 Quản lý tài khoản</strong></a>
+                        </li>
+
+                    <% } else if (user && user.quyenHan === 'user') { %>
+                        <%/* Menu dành cho Sinh viên */%>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link" href="/sinhvien/trangcanhan"><strong>👤 Thông tin cá nhân</strong></a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link" href="/sinhvien/xemdiem"><strong>📊 Xem điểm của tôi</strong></a>
+                        </li>
+                    <% } %>
+
                     <% if (user) { %>
                         <li class="nav-item ms-2">
-                            <a class="nav-link" href="/dangxuat"><strong>Đăng xuất ( <%= user.hoVaTen %>
-                                        )</strong></a>
+                            <a class="nav-link" href="/dangxuat"><strong>🚪 Đăng xuất (<%= user.hoVaTen %>)</strong></a>
                         </li>
-                        <% } else { %>
-                            <li class="nav-item ms-2">
-                                <a class="nav-link" href="/dangnhap"><strong>Đăng nhập</strong></a>
-                            </li>
-                            <% } %>
+                    <% } else { %>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link" href="/dangnhap"><strong>Đăng nhập</strong></a>
+                        </li>
+                    <% } %>
                 </ul>
             </div>
         </div>
